@@ -1,5 +1,5 @@
 // Paste your function's URL here
-const FUNCTION_URL = "https://YOUR-PROJECT-REF.supabase.co/functions/v1/register";
+const FUNCTION_URL = "https://txtohfkyttiugwqgkdsw.supabase.co/functions/v1/register";
 
 const form = document.getElementById("register-form");
 const statusText = document.getElementById("status");
