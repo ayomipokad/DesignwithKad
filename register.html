@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Design with Kad</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="register.css">
+</head>
+<body>
+    <header>
+        <a href="Test_01.html"><img class="logo" src="logo.png" alt="Design with Kad"></a>
+    </header>
+
+    <main>
+        <h1><span>REGISTER</span><span>FOR</span><span>DWK 3.0</span></h1>
+
+        <form id="register-form">
+            <input name="first_name" type="text" placeholder="First Name" aria-label="First Name" autocomplete="given-name" maxlength="50" required>
+            <input name="last_name" type="text" placeholder="Last Name" aria-label="Last Name" autocomplete="family-name" maxlength="50" required>
+            <input name="email" type="email" placeholder="Email Address" aria-label="Email Address" autocomplete="email" maxlength="120" required>
+            <input name="phone" type="tel" placeholder="WhatsApp Number" aria-label="WhatsApp Number" autocomplete="tel" maxlength="20" required>
+            <input name="department" type="text" placeholder="Department" aria-label="Department" autocomplete="off" maxlength="80" required>
+            <select name="level" aria-label="Level" required>
+                <option value="" disabled selected>Level</option>
+                <option>100</option>
+                <option>200</option>
+                <option>300</option>
+                <option>400</option>
+                <option>500</option>
+            </select>
+            <div class="wide">
+            <select name="experience" aria-label="Design Experience" required>
+                <option value="" disabled selected>Design Experience</option>
+                <option>Beginner</option>
+                <option>Intermediate</option>
+                <option>Advanced</option>
+            </select>
+            </div>
+
+            <label class="wide consent"><input type="checkbox" required> I agree to be contacted about DWK</label>
+            <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <div class="wide submit">
+                <button type="submit">
+                    <span class="arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 12H18M18 12L13 7M18 12L13 17" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    <span class="pill">Register</span>
+                </button>
+                <p id="status" role="status"></p>
+            </div>
+        </form>
+    </main>
+    <script src="register.js"></script>
+</body>
+</html>

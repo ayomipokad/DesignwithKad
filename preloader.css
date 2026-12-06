@@ -1,0 +1,100 @@
+#preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 36px;
+    background: rgba(2, 8, 30, .55);    /* last number = how dark */
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);        /* blurs the website behind */
+    transition: clip-path .9s cubic-bezier(.76,0,.24,1), visibility 0s .9s;
+    clip-path: inset(0 0 0 0);
+    /* safety: leaves after 8s even if the script fails */
+    animation: pre-failsafe 0s 8s forwards;
+}
+#preloader.done { clip-path: inset(0 0 100% 0); visibility: hidden; }
+
+/* design-tool selection box around the logo */
+.pre-frame { position: relative; padding: 28px 36px; }
+.pre-frame::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid #3d6bff;
+    animation: pre-draw .9s cubic-bezier(.76,0,.24,1) both;
+}
+.pre-frame i {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: white;
+    border: 1px solid #0004ff;
+    animation: pre-pop .4s cubic-bezier(.34,1.8,.64,1) .8s both;
+}
+.pre-frame i:nth-of-type(1) { top: -4px; left: -4px; }
+.pre-frame i:nth-of-type(2) { top: -4px; right: -4px; }
+.pre-frame i:nth-of-type(3) { bottom: -4px; left: -4px; }
+.pre-frame i:nth-of-type(4) { bottom: -4px; right: -4px; }
+
+/* your cursor, dragging the box open */
+.pre-frame::after {
+    content: "Kad";
+    position: absolute;
+    left: 100%;
+    top: 100%;
+    margin: 14px 0 0 12px;
+    padding: 3px 9px;
+    border-radius: 2px 10px 10px 10px;
+    background: #0004ff;
+    color: white;
+    font: 500 12px 'Plus Jakarta Sans', sans-serif;
+    animation: pre-drag-label .9s cubic-bezier(.76,0,.24,1) both;
+}
+.pre-cursor {
+    position: absolute;
+    left: 100%;
+    top: 100%;
+    width: 15px;
+    height: 18px;
+    background: white;
+    clip-path: polygon(0 0, 100% 62%, 55% 66%, 28% 100%);
+    animation: pre-drag .9s cubic-bezier(.76,0,.24,1) both;
+}
+
+/* logo wipes in */
+.pre-logo {
+    display: block;
+    width: min(220px, 55vw);
+    animation: pre-reveal 1s cubic-bezier(.76,0,.24,1) .6s both;
+}
+
+/* loading line */
+.pre-bar {
+    width: 120px;
+    height: 2px;
+    background: rgba(255,255,255,.2);
+}
+.pre-bar::after {
+    content: "";
+    display: block;
+    height: 100%;
+    background: white;
+    transform-origin: left;
+    animation: pre-fill 2.4s cubic-bezier(.65,0,.35,1) both;
+}
+
+@keyframes pre-draw   { from { clip-path: inset(0 100% 100% 0); } to { clip-path: inset(0); } }
+@keyframes pre-pop    { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes pre-reveal { from { clip-path: inset(0 100% 0 0); transform: translateY(8px); }
+                        to   { clip-path: inset(0); transform: none; } }
+@keyframes pre-drag   { from { left: 0; top: 0; } to { left: 100%; top: 100%; } }
+@keyframes pre-drag-label { from { left: 0; top: 0; } to { left: 100%; top: 100%; } }
+@keyframes pre-fill   { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes pre-failsafe { to { visibility: hidden; } }
+
+@media (prefers-reduced-motion: reduce) {
+    #preloader, #preloader * , #preloader *::before, #preloader *::after { animation-duration: 0s !important; animation-delay: 0s !important; }
+    #preloader { animation-delay: 8s !important; }
+}
