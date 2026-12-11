@@ -70,3 +70,6 @@ button:disabled { opacity: .5; cursor: wait; }
     form > input, form > select { grid-column: 1 / -1; }
     input, select { font-size: 16px; }
 }
+
+form[inert] { opacity: .45; }
+form[inert] button { cursor: not-allowed; }
