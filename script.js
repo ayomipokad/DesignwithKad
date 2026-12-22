@@ -1,5 +1,8 @@
 // 1. Put your photo file names here
 const albums = {
+    "3.0": ["images/dwk3/1.jpg", "images/dwk3/2.jpg", "images/dwk3/3.jpg",
+            "images/dwk3/4.jpg", "images/dwk3/5.jpg", "images/dwk3/6.jpg",
+            "images/dwk3/7.jpg", "images/dwk3/8.jpg"],
     "2.0": ["images/dwk2/1.jpg", "images/dwk2/2.jpg", "images/dwk2/3.jpg", "images/dwk2/4.jpg",
             "images/dwk2/5.jpg", "images/dwk2/6.jpg", "images/dwk2/7.jpg", "images/dwk2/8.jpg"],
     "1.0": ["images/dwk1/1.jpg", "images/dwk1/2.jpg", "images/dwk1/3.jpg", "images/dwk1/4.jpg",
@@ -55,7 +58,7 @@ gallery.addEventListener("pointerleave", (e) => {
 });
 
 tabs.forEach(tab => tab.addEventListener("click", () => load(tab.dataset.edition)));
-load("2.0");
+load("3.0");
 
 // ABOUT VIDEO: click to pause or play
 const aboutVideo = document.querySelector(".about-video");
